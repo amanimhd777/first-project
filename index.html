@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KŌYŌ — an intimate sushi experience shaped by season, craft and the sea." />
+  <title>KŌYŌ — The Art of Sushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#123d35;--green2:#1d5146;--ivory:#f3eddf;--paper:#e9e0cf;--copper:#b87955;--ink:#182b27;--muted:#77766d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+    .topbar{height:86px;background:var(--green);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;padding:0 7vw;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff20}
+    .brand{font:500 30px "Playfair Display",serif;letter-spacing:5px}.brand small{display:block;font:9px "DM Sans",sans-serif;letter-spacing:3px;color:#d0b59d;margin-top:1px}
+    nav{display:flex;gap:34px;align-items:center;font-size:10px;letter-spacing:1.7px}nav a{opacity:.8;transition:.2s}nav a:hover{opacity:1;color:#d7a17d}
+    .outline-btn,.solid-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border:1px solid var(--copper);color:var(--ivory);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;transition:.25s;cursor:pointer;background:transparent}.outline-btn:hover{background:var(--copper);color:white}.solid-btn{background:var(--copper);color:white}.solid-btn:hover{background:#986345}
+    .hero{min-height:650px;background:var(--green);color:var(--ivory);display:grid;grid-template-columns:47% 53%;padding:0 7vw 65px;position:relative;overflow:hidden}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:55px 5vw 55px 0;position:relative;z-index:2}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;display:flex;align-items:center;gap:13px}.eyebrow:before{content:"";width:35px;height:1px;background:var(--copper)}
+    h1,h2,h3,p{margin-top:0}h1{font:400 clamp(55px,7vw,100px)/1.02 "Playfair Display",serif;letter-spacing:-2px;margin:27px 0}.hero-copy p{font-size:14px;line-height:1.9;color:#d1d5c9;max-width:390px;margin-bottom:35px}.hero-actions{display:flex;gap:14px;align-items:center}.hero-note{font-size:9px;letter-spacing:2px;color:#c6c2b4;margin-top:60px}
+    .hero-photo{position:relative;min-height:560px;margin:48px 0 0 0;background:linear-gradient(90deg,var(--green) 0%,transparent 22%),url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=88") center/cover;clip-path:inset(0);}.hero-photo:after{content:"";position:absolute;inset:18px;border:1px solid #f3eddf55;pointer-events:none}.vertical-jp{position:absolute;right:2vw;top:110px;writing-mode:vertical-rl;font:20px "Playfair Display",serif;color:#d0b59d;letter-spacing:8px}
+    .intro-strip{background:#e8dfcf;padding:25px 8vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.intro-strip span{font-size:9px;letter-spacing:2px;color:#5d675e}.intro-strip b{color:var(--copper);font-weight:500;margin-right:10px}
+    section{padding:105px 8vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2,.story-copy h2,.reserve-copy h2{font:400 clamp(38px,5vw,62px)/1.1 "Playfair Display",serif;margin:14px 0 0}.section-head p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+    .menu-section{background:var(--ivory)}.filters{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}.filter{border:1px solid #c9c1b3;background:transparent;padding:10px 17px;color:#62665e;font-size:10px;letter-spacing:1px;cursor:pointer}.filter.active,.filter:hover{background:var(--green);color:var(--ivory);border-color:var(--green)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dish{background:#eae2d4}.dish-image{height:230px;overflow:hidden;position:relative}.dish-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.dish:hover img{transform:scale(1.06)}.dish-tag{position:absolute;top:15px;left:15px;background:var(--green);color:var(--ivory);padding:7px 10px;font-size:8px;letter-spacing:1.5px}.dish-info{padding:22px 22px 24px}.dish-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.dish h3{font:400 22px "Playfair Display",serif;margin:0}.price{color:var(--copper);font-size:13px;white-space:nowrap}.dish p{color:var(--muted);font-size:11px;line-height:1.7;margin:10px 0 0}
+    .story{background:var(--green);color:var(--ivory);display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}.story-photo{height:570px;background:url("https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=1200&q=85") center/cover;position:relative}.story-photo:after{content:"";position:absolute;inset:16px;border:1px solid #f3eddf55}.story-copy p{color:#c6cec4;font-size:13px;line-height:2;max-width:460px;margin:25px 0}.story-copy .eyebrow{margin-top:5px}
+    .experience{background:#e8dfcf;text-align:center}.experience .eyebrow{justify-content:center}.experience .eyebrow:before{display:none}.experience h2{font:400 clamp(38px,5vw,60px) "Playfair Display",serif;margin:18px 0}.experience>p{max-width:560px;margin:0 auto 50px;color:var(--muted);font-size:13px;line-height:1.8}.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;text-align:left}.experience-card{border-top:1px solid #b9ad9a;padding-top:22px}.experience-card .number{color:var(--copper);font:italic 24px "Playfair Display",serif}.experience-card h3{font:400 23px "Playfair Display",serif;margin:16px 0 9px}.experience-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+    .reservation{background:var(--green);color:var(--ivory);display:grid;grid-template-columns:.85fr 1.15fr;gap:9vw;align-items:start}.reserve-copy p{font-size:13px;line-height:1.9;color:#c6cec4;max-width:360px;margin-top:25px}.contact-line{font-size:11px;color:#d0b59d;margin-top:35px;line-height:2.1;letter-spacing:.5px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form label{display:block;font-size:9px;letter-spacing:1.5px;color:#d0b59d;margin-bottom:9px}form input,form select,form textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff35;padding:14px;color:var(--ivory);outline:none;border-radius:0}form select option{color:#172d28}form input:focus,form select:focus,form textarea:focus{border-color:var(--copper)}.full{grid-column:1/-1}form button{justify-self:start;margin-top:8px}.form-message{font-size:12px;color:#d9b18f;grid-column:1/-1;min-height:18px}
+    footer{background:#0b2c26;color:#d9d7ca;padding:40px 8vw;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}.footer-brand{font:25px "Playfair Display",serif;letter-spacing:4px}footer p{font-size:9px;letter-spacing:1px;color:#aab5aa;margin:8px 0 0}footer .social{font-size:10px;letter-spacing:2px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.topbar{padding:0 5vw;height:75px}nav{gap:14px}nav a:not(.outline-btn){display:none}.hero{grid-template-columns:1fr;padding:0 6vw 45px}.hero-copy{padding:75px 0 25px}.hero-photo{min-height:390px;margin:10px 0 0}.vertical-jp{display:none}.section-head{display:block}.section-head p{margin-top:20px}.menu-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:45px}.story-photo{height:420px;order:2}.reservation{grid-template-columns:1fr;gap:45px}}
+    @media(max-width:560px){.brand{font-size:24px}.topbar .outline-btn{padding:11px 12px;font-size:8px}.hero{min-height:auto}.hero-copy{padding-top:65px}h1{font-size:61px}.hero-photo{min-height:300px}.intro-strip{padding:22px 6vw}.intro-strip span{width:44%;font-size:8px}section{padding:75px 6vw}.menu-grid{grid-template-columns:1fr}.dish-image{height:245px}.experience-grid{grid-template-columns:1fr;gap:20px}.story-photo{height:330px}form{grid-template-columns:1fr}.full{grid-column:auto}footer{padding:35px 6vw}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">KŌYŌ<small>THE ART OF SUSHI</small></a>
+    <nav>
+      <a href="#story">OUR STORY</a><a href="#menu">THE MENU</a><a href="#experience">EXPERIENCE</a><a href="#reservations">CONTACT</a>
+      <a class="outline-btn" href="#reservations">BOOK A TABLE</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">A refined Japanese dining experience</div>
+        <h1>The Art<br>of Sushi.</h1>
+        <p>A quiet celebration of craft, season and the sea. Discover a thoughtful expression of Japanese cuisine, where every detail has its place.</p>
+        <div class="hero-actions"><a class="solid-btn" href="#menu">DISCOVER THE MENU</a><a class="outline-btn" href="#story">OUR PHILOSOPHY</a></div>
+        <div class="hero-note">FRESH DAILY &nbsp;·&nbsp; MADE WITH INTENTION</div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Artfully prepared sushi"></div>
+      <div class="vertical-jp">季節を味わう</div>
+    </section>
+
+    <div class="intro-strip"><span><b>01</b> FRESH DAILY</span><span><b>02</b> MASTERFULLY CRAFTED</span><span><b>03</b> AN INTIMATE EXPERIENCE</span><span><b>04</b> ROOTED IN JAPANESE TRADITION</span></div>
+
+    <section class="menu-section" id="menu">
+      <div class="section-head reveal"><div><div class="eyebrow">Curated with care</div><h2>A taste of KŌYŌ.</h2></div><p>Thoughtfully sourced ingredients, precise technique and a menu that follows the rhythm of the seasons.</p></div>
+      <div class="filters reveal">
+        <button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="nigiri">NIGIRI</button><button class="filter" data-filter="rolls">SIGNATURE ROLLS</button><button class="filter" data-filter="small">SMALL PLATES</button>
+      </div>
+      <div class="menu-grid">
+        <article class="dish reveal" data-category="nigiri"><div class="dish-image"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=85" alt="Chef's selection of nigiri"><span class="dish-tag">CHEF'S SELECTION</span></div><div class="dish-info"><div class="dish-title"><h3>Omakase Nigiri</h3><span class="price">2,400 DA</span></div><p>A seasonal selection of the chef's finest cuts, served as a tasting.</p></div></article>
+        <article class="dish reveal" data-category="rolls"><div class="dish-image"><img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=85" alt="Signature sushi roll"><span class="dish-tag">HOUSE SIGNATURE</span></div><div class="dish-info"><div class="dish-title"><h3>Emerald Dragon</h3><span class="price">1,850 DA</span></div><p>Delicate prawn, avocado, cucumber and a whisper of house sauce.</p></div></article>
+        <article class="dish reveal" data-category="small"><div class="dish-image"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=85" alt="Japanese small plate"><span class="dish-tag">TO BEGIN</span></div><div class="dish-info"><div class="dish-title"><h3>Salmon Tataki</h3><span class="price">1,600 DA</span></div><p>Lightly seared salmon, citrus ponzu, sesame and fresh herbs.</p></div></article>
+        <article class="dish reveal" data-category="nigiri"><div class="dish-image"><img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=85" alt="Salmon nigiri sushi"></div><div class="dish-info"><div class="dish-title"><h3>Aburi Salmon</h3><span class="price">1,450 DA</span></div><p>Flame-kissed salmon nigiri with a delicate citrus finish.</p></div></article>
+        <article class="dish reveal" data-category="rolls"><div class="dish-image"><img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=800&q=85" alt="Sushi rolls"></div><div class="dish-info"><div class="dish-title"><h3>Midnight Kyoto</h3><span class="price">1,950 DA</span></div><p>Tuna, crisp vegetables and a subtle spicy miso glaze.</p></div></article>
+        <article class="dish reveal" data-category="small"><div class="dish-image"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=85" alt="Japanese soup"></div><div class="dish-info"><div class="dish-title"><h3>Miso Essence</h3><span class="price">650 DA</span></div><p>A comforting house broth with tofu, wakame and spring onion.</p></div></article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-photo reveal" role="img" aria-label="Japanese sushi dining"></div>
+      <div class="story-copy reveal"><div class="eyebrow">Our philosophy</div><h2>Less, but<br>meaningful.</h2><p>At KŌYŌ, we believe the finest experiences are never rushed. Inspired by Japanese omotenashi — the spirit of wholehearted hospitality — we bring together seasonal ingredients, thoughtful preparation and a warm sense of welcome.</p><p>Every plate is an invitation to slow down, savour the moment and discover something beautiful in simplicity.</p><a class="outline-btn" href="#reservations">EXPERIENCE KŌYŌ</a></div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="eyebrow">The KŌYŌ experience</div><h2>Made to be remembered.</h2><p>From the first greeting to the final course, each moment is shaped around care, craft and quiet attention.</p>
+      <div class="experience-grid">
+        <div class="experience-card reveal"><span class="number">01</span><h3>Seasonal by nature</h3><p>Our menu evolves with the finest ingredients available, celebrating freshness and balance in every bite.</p></div>
+        <div class="experience-card reveal"><span class="number">02</span><h3>Craft without compromise</h3><p>Our chefs honour traditional techniques while bringing a thoughtful, contemporary point of view.</p></div>
+        <div class="experience-card reveal"><span class="number">03</span><h3>Hospitality from the heart</h3><p>An intimate setting, considered details and attentive service make space for a memorable evening.</p></div>
+      </div>
+    </section>
+
+    <section class="reservation" id="reservations">
+      <div class="reserve-copy"><div class="eyebrow">Your table awaits</div><h2>An evening<br>at KŌYŌ.</h2><p>Join us for an experience shaped by season, craft and the pleasure of being together. We look forward to welcoming you.</p><div class="contact-line">ALGIERS, ALGERIA<br>+213 (0) 00 00 00 00<br>HELLO@KOYO-RESTAURANT.COM</div></div>
+      <form id="booking-form">
+        <div><label for="name">YOUR NAME</label><input id="name" name="name" placeholder="Full name" required></div>
+        <div><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+        <div><label for="date">DATE</label><input id="date" name="date" type="date" required></div>
+        <div><label for="time">TIME</label><select id="time" name="time" required><option value="">Choose a time</option><option>12:00</option><option>13:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select></div>
+        <div><label for="guests">GUESTS</label><select id="guests" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+        <div><label for="occasion">OCCASION (OPTIONAL)</label><input id="occasion" name="occasion" placeholder="A special celebration?"></div>
+        <div class="full"><label for="notes">ANYTHING WE SHOULD KNOW?</label><textarea id="notes" name="notes" rows="3" placeholder="Allergies, requests or a little note..."></textarea></div>
+        <button class="solid-btn full" type="submit">REQUEST A RESERVATION</button>
+        <div class="form-message" id="form-message" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer><div><div class="footer-brand">KŌYŌ</div><p>THE ART OF SUSHI · ALGIERS</p></div><div class="social">INSTAGRAM &nbsp; · &nbsp; CONTACT &nbsp; · &nbsp; PRIVACY</div><p>© 2026 KŌYŌ. ALL RIGHTS RESERVED.</p></footer>
+
+  <script>
+    // Menu category filtering
+    const filters = document.querySelectorAll(".filter");
+    const dishes = document.querySelectorAll(".dish");
+    filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      const selected = button.dataset.filter;
+      dishes.forEach(dish => dish.hidden = selected !== "all" && dish.dataset.category !== selected);
+    }));
+
+    // Friendly front-end reservation confirmation (not connected to a booking service yet)
+    const form = document.getElementById("booking-form");
+    const message = document.getElementById("form-message");
+    const dateInput = document.getElementById("date");
+    dateInput.min = new Date().toISOString().split("T")[0];
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      message.textContent = `Thank you, ${data.get("name")}. Your reservation request is ready — connect this form to email or a booking system to receive it.`;
+      form.reset();
+    });
+
+    // Subtle reveal-on-scroll animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
